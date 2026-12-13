@@ -90,11 +90,11 @@ first-app-demo
 
 ```mermaid
 flowchart LR
-    Client[客户端] -->|"POST /person/save?name=xxx"| Controller[UserController]
-    Controller -->|"save(user)"| Repository[UserRepository]
-    Repository -->|"put(id, user)"| Map[(ConcurrentMap 内存存储)]
+    Client["客户端"] -->|"POST /person/save?name=xxx"| Controller["UserController"]
+    Controller -->|"save(user)"| Repository["UserRepository"]
+    Repository -->|"put(id, user)"| Store["ConcurrentMap 内存存储"]
     Controller -->|"User 序列化为 JSON"| Client
-    Controller -.-> Domain[User]
+    Controller -.-> Domain["User"]
     Repository -.-> Domain
 ```
 
