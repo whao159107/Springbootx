@@ -18,6 +18,16 @@
 | 数据存储 | 进程内存（`ConcurrentHashMap`），无数据库 |
 | 项目定位 | 学习/演示项目，非生产系统 |
 
+### 1.1 场景说明（课程目标）
+
+第一个 Spring Boot 项目的场景与目标：
+
+- 定义用户模型，包括属性：用户 ID 和名称。
+- 客户端发送 POST 请求，创建用户（Web MVC）。
+- 客户端发送 GET 请求，获取所有用户（Web Flux）。
+
+> 对照现状：用户模型（`User`，含 `id`、`name`）与 POST 创建用户（`UserController.save`，Web MVC）已实现；「GET 获取所有用户（Web Flux）」尚未实现——项目当前未引入 WebFlux，且 `UserRepository` 只有 `save` 方法，可参考第 11 节演进建议补充。
+
 本项目的主要学习目标：
 
 1. 理解 Spring Boot 的自动配置、组件扫描和内嵌 Tomcat。
