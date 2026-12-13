@@ -3,6 +3,7 @@ package com.imooc.firstappdemo.repository;
 import com.imooc.firstappdemo.domain.User;
 import org.springframework.stereotype.Repository;
 
+import java.util.Collection;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -32,5 +33,14 @@ public class UserRepository {
         // 设置 ID
         user.setId(id);
         return repository.put(id, user) == null;
+    }
+
+    /**
+     * 查询所有的用户对象
+     *
+     * @return 所有用户对象的集合（{@link ConcurrentHashMap} 的弱一致视图）
+     */
+    public Collection<User> findAll() {
+        return repository.values();
     }
 }
